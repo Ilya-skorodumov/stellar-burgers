@@ -6,14 +6,26 @@ import {
   useSelector as selectorHook
 } from 'react-redux';
 
-const rootReducer = () => {}; // Заменить на импорт настоящего редьюсера
+import ingredientsSliceReducer from './slices/ingredientsSlice';
+import constructorReducer from './slices/constructorSlice';
+import feedReducer from './slices/feedSlice';
+import userReducer from './slices/userSlice';
+import orderReducer from './slices/orderSlice';
+import ordersHistoryReducer from './slices/ordersHistorySlice';
 
 const store = configureStore({
-  reducer: rootReducer,
+  reducer: {
+    ingredients: ingredientsSliceReducer,
+    burgerConstructor: constructorReducer,
+    feeds: feedReducer,
+    user: userReducer,
+    order: orderReducer,
+    history: ordersHistoryReducer
+  },
   devTools: process.env.NODE_ENV !== 'production'
 });
 
-export type RootState = ReturnType<typeof rootReducer>;
+export type RootState = ReturnType<typeof store.getState>;
 
 export type AppDispatch = typeof store.dispatch;
 

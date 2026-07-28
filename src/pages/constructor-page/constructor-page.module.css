@@ -19,3 +19,15 @@
   height: 100%;
   overflow: hidden;
 }
+
+.error {
+  margin: 0 auto;
+  color: red;
+}
+
+.titleingridien {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  color: red;
+}
