@@ -33,7 +33,7 @@ export const fetchFeeds = createAsyncThunk('feed/getFeeds', async () => {
   return feedsAPI;
 });
 
-export const ordersByNumber = createAsyncThunk(
+export const fetchOrdersByNumber = createAsyncThunk(
   'order/getOrdersByNumber',
   async (number: number) => {
     const orderByNumberApi = await getOrderByNumberApi(number);
@@ -69,17 +69,17 @@ const FeedsSlice = createSlice({
         state.loading = false;
         state.error = 'Не удалось загрузить ленту заказов';
       })
-      .addCase(ordersByNumber.pending, (state) => {
+      .addCase(fetchOrdersByNumber.pending, (state) => {
         state.orderData = null;
         state.loading = true;
         state.error = null;
       })
-      .addCase(ordersByNumber.fulfilled, (state, action) => {
+      .addCase(fetchOrdersByNumber.fulfilled, (state, action) => {
         state.orderData = action.payload.orders[0];
         state.loading = false;
         state.error = null;
       })
-      .addCase(ordersByNumber.rejected, (state, action) => {
+      .addCase(fetchOrdersByNumber.rejected, (state, action) => {
         state.orderData = null;
         state.loading = false;
         state.error = 'Не удалось загрузить заказ';

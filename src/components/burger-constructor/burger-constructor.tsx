@@ -7,7 +7,6 @@ import {
   getIngredients,
   clearConstructor
 } from '../../services/slices/constructorSlice';
-import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { selectUser } from '../../services/slices/userSlice';
 import {
@@ -22,7 +21,7 @@ export const BurgerConstructor: FC = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const bun = useSelector(getBun);
-  const ingredientselector = useSelector(getIngredients);
+  const ingredients = useSelector(getIngredients);
   const user = useSelector(selectUser);
   const orderModalData = useSelector(selectOrder);
 
@@ -35,10 +34,10 @@ export const BurgerConstructor: FC = () => {
           price: bun.price || 0
         }
       : null,
-    ingredients: ingredientselector
+    ingredients: ingredients
   };
 
-  const ingredientsID = ingredientselector.map((item) => item._id);
+  const ingredientsID = ingredients.map((item) => item._id);
 
   const orderRequest = useSelector(selectOrderLoading);
 
@@ -56,7 +55,8 @@ export const BurgerConstructor: FC = () => {
     dispatch(orderBurger(burger));
   };
   const closeOrderModal = () => {
-    dispatch(removeOrder()), dispatch(clearConstructor());
+    dispatch(removeOrder());
+    dispatch(clearConstructor());
   };
 
   const price = useMemo(

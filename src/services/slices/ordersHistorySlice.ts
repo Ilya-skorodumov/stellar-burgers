@@ -3,18 +3,18 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { TOrder } from '@utils-types';
 
 interface TOrdersHistoryState {
-  order: TOrder[];
+  orders: TOrder[];
   loading: boolean;
   error: string | null;
 }
 
 const initialState: TOrdersHistoryState = {
-  order: [],
+  orders: [],
   loading: false,
   error: null
 };
 
-export const ordersHistory = createAsyncThunk(
+export const fetchOrdersHistory = createAsyncThunk(
   'ordersHistory',
   async () => await getOrdersApi()
 );
@@ -26,22 +26,22 @@ const ordersHistorySlice = createSlice({
   selectors: {
     selectHistoryLoading: (sliceState) => sliceState.loading,
     selectHistoryError: (sliceState) => sliceState.error,
-    selectOrdersHistory: (sliceState) => sliceState.order
+    selectOrdersHistory: (sliceState) => sliceState.orders
   },
   extraReducers: (builder) => {
     builder
-      .addCase(ordersHistory.pending, (state) => {
-        state.order = [];
+      .addCase(fetchOrdersHistory.pending, (state) => {
+        state.orders = [];
         state.loading = true;
         state.error = null;
       })
-      .addCase(ordersHistory.fulfilled, (state, action) => {
-        state.order = action.payload;
+      .addCase(fetchOrdersHistory.fulfilled, (state, action) => {
+        state.orders = action.payload;
         state.loading = false;
         state.error = null;
       })
-      .addCase(ordersHistory.rejected, (state, action) => {
-        state.order = []; // ИИ посоветовал оставлять данные в стейти и не обнулять их, но я пожалуй оставлю обнуление.
+      .addCase(fetchOrdersHistory.rejected, (state, action) => {
+        state.orders = [];
         state.loading = false;
         state.error = 'Не удалось загрузить историю заказов';
       });

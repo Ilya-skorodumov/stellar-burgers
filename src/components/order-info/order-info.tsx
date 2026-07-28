@@ -6,7 +6,7 @@ import { TIngredient } from '@utils-types';
 import { useSelector, useDispatch } from '../../services/store';
 import {
   selectOrderData,
-  ordersByNumber
+  fetchOrdersByNumber
 } from '../../services/slices/feedSlice';
 import { selectIngredients } from '../../services/slices/ingredientsSlice';
 
@@ -19,7 +19,7 @@ export const OrderInfo: FC = () => {
 
   useEffect(() => {
     if (number) {
-      dispatch(ordersByNumber(Number(number)));
+      dispatch(fetchOrdersByNumber(Number(number)));
     }
   }, [dispatch, number]);
 

@@ -4,7 +4,7 @@ import { FC, useEffect } from 'react';
 import { Preloader } from '@ui';
 import {
   selectOrdersHistory,
-  ordersHistory,
+  fetchOrdersHistory,
   selectHistoryLoading
 } from '../../services/slices/ordersHistorySlice';
 
@@ -16,13 +16,13 @@ export const ProfileOrders: FC = () => {
   const isLoading = useSelector(selectHistoryLoading);
   const dispatch = useDispatch();
 
+  useEffect(() => {
+    dispatch(fetchOrdersHistory());
+  }, [dispatch]);
+
   if (isLoading && !orders.length) {
     return <Preloader />;
   }
-
-  useEffect(() => {
-    dispatch(ordersHistory());
-  }, [dispatch]);
 
   return <ProfileOrdersUI orders={orders} />;
 };

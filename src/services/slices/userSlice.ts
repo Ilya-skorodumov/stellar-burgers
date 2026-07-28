@@ -15,7 +15,7 @@ interface TUserState {
   isAuthChecked: boolean;
   isAuthenticated: boolean;
   isSuccessRegistrarion: boolean;
-  data: TUser | null;
+  user: TUser | null;
   loading: boolean;
   error: string | null;
 }
@@ -24,7 +24,7 @@ const initialState: TUserState = {
   isAuthChecked: false,
   isAuthenticated: false,
   isSuccessRegistrarion: false,
-  data: null,
+  user: null,
   loading: false,
   error: null
 };
@@ -86,14 +86,14 @@ const userSlice = createSlice({
     selectAuthChecked: (sliceState) => sliceState.isAuthChecked,
     selectAuthenticated: (sliceState) => sliceState.isAuthenticated,
     selectSuccessRegistrarion: (sliceState) => sliceState.isSuccessRegistrarion,
-    selectUser: (sliceState) => sliceState.data,
+    selectUser: (sliceState) => sliceState.user,
     selectUserIsLoading: (sliceState) => sliceState.loading,
     selectUserError: (sliceState) => sliceState.error
   },
   extraReducers: (builder) => {
     builder
       .addCase(loginUser.pending, (state) => {
-        state.data = null;
+        state.user = null;
         state.loading = true;
         state.isAuthenticated = false;
         state.isAuthChecked = false;
@@ -101,7 +101,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(loginUser.fulfilled, (state, action) => {
-        state.data = action.payload;
+        state.user = action.payload;
         state.loading = false;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
@@ -109,7 +109,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(loginUser.rejected, (state, action) => {
-        state.data = null;
+        state.user = null;
         state.loading = false;
         state.isAuthenticated = false;
         state.isAuthChecked = true;
@@ -121,7 +121,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(registerUser.pending, (state) => {
-        state.data = null;
+        state.user = null;
         state.loading = true;
         state.isAuthenticated = false;
         state.isAuthChecked = false;
@@ -129,7 +129,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(registerUser.fulfilled, (state, action) => {
-        state.data = action.payload;
+        state.user = action.payload;
         state.loading = false;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
@@ -137,7 +137,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = true;
       })
       .addCase(registerUser.rejected, (state, action) => {
-        state.data = null;
+        state.user = null;
         state.loading = false;
         state.isAuthenticated = false;
         state.isAuthChecked = true;
@@ -152,7 +152,7 @@ const userSlice = createSlice({
         state.loading = true;
       })
       .addCase(updateUser.fulfilled, (state, action) => {
-        state.data = action.payload.user;
+        state.user = action.payload.user;
         state.loading = false;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
@@ -169,7 +169,7 @@ const userSlice = createSlice({
         }
       })
       .addCase(getUser.pending, (state) => {
-        state.data = null;
+        state.user = null;
         state.loading = true;
         state.isAuthenticated = false;
         state.isAuthChecked = false;
@@ -177,7 +177,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(getUser.fulfilled, (state, action) => {
-        state.data = action.payload.user;
+        state.user = action.payload.user;
         state.loading = false;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
@@ -185,7 +185,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(getUser.rejected, (state, action) => {
-        state.data = null;
+        state.user = null;
         state.loading = false;
         state.isAuthenticated = false;
         state.isAuthChecked = true;
@@ -202,7 +202,7 @@ const userSlice = createSlice({
         state.error = null;
       })
       .addCase(logoutUser.fulfilled, (state, action) => {
-        state.data = null;
+        state.user = null;
         state.loading = false;
         state.isAuthChecked = true;
         state.isAuthenticated = false;
@@ -210,7 +210,7 @@ const userSlice = createSlice({
         state.isSuccessRegistrarion = false;
       })
       .addCase(logoutUser.rejected, (state, action) => {
-        state.data = null;
+        state.user = null;
         state.loading = false;
         state.isAuthenticated = false;
         state.isAuthChecked = true;

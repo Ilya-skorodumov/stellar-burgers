@@ -3,33 +3,34 @@ import { FC, SyntheticEvent, useEffect, useState } from 'react';
 
 import { useSelector, useDispatch } from '../../services/store';
 import { selectUser, updateUser } from '../../services/slices/userSlice';
+import { TRegisterData } from '@api';
 
 export const Profile: FC = () => {
   /** TODO: взять переменную из стора */
   const dispatch = useDispatch();
-  const userdata = useSelector(selectUser);
+  const userData = useSelector(selectUser);
 
   const [formValue, setFormValue] = useState({
-    name: userdata?.name || '',
-    email: userdata?.email || '',
+    name: userData?.name || '',
+    email: userData?.email || '',
     password: ''
   });
 
   useEffect(() => {
     setFormValue((prevState) => ({
       ...prevState,
-      name: userdata?.name || '',
-      email: userdata?.email || '',
+      name: userData?.name || '',
+      email: userData?.email || '',
       password: ''
     }));
-  }, [userdata?.name, userdata?.email]);
+  }, [userData?.name, userData?.email]);
 
   const isFormChanged =
-    formValue.name !== (userdata?.name || '') ||
-    formValue.email !== (userdata?.email || '') ||
+    formValue.name !== (userData?.name || '') ||
+    formValue.email !== (userData?.email || '') ||
     !!formValue.password;
 
-  const handleSubmit = (e: SyntheticEvent) => {
+  const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
     if (!isFormChanged) return;
 
@@ -37,16 +38,24 @@ export const Profile: FC = () => {
       name: formValue.name,
       email: formValue.email,
       ...(formValue.password ? { password: formValue.password } : {})
-    };
+    } as TRegisterData;
 
-    dispatch(updateUser(updatedData));
+    try {
+      await dispatch(updateUser(updatedData)).unwrap();
+      setFormValue((prevState) => ({
+        ...prevState,
+        password: ''
+      }));
+    } catch (error) {
+      console.error('Ошибка обновления профиля:', error);
+    }
   };
 
   const handleCancel = (e: SyntheticEvent) => {
     e.preventDefault();
     setFormValue({
-      name: userdata?.name || '',
-      email: userdata?.email || '',
+      name: userData?.name || '',
+      email: userData?.email || '',
       password: ''
     });
   };

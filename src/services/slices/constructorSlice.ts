@@ -3,12 +3,12 @@ import { TConstructorIngredient, TIngredient } from '@utils-types';
 
 export interface IConstructorState {
   bun: TConstructorIngredient | null;
-  constructorIngredient: TConstructorIngredient[];
+  constructorIngredients: TConstructorIngredient[];
 }
 
 const initialState: IConstructorState = {
   bun: null,
-  constructorIngredient: []
+  constructorIngredients: []
 };
 
 const constructorSlice = createSlice({
@@ -21,7 +21,7 @@ const constructorSlice = createSlice({
         if (ingredient.type === 'bun') {
           state.bun = ingredient; // Заменяем булку на новую выбранную
         } else {
-          state.constructorIngredient.push(ingredient);
+          state.constructorIngredients.push(ingredient);
         }
       },
       prepare: (item: TIngredient) => ({
@@ -33,7 +33,7 @@ const constructorSlice = createSlice({
     },
     removeIngredient: (state, action: PayloadAction<string>) => {
       const id = action.payload;
-      state.constructorIngredient = state.constructorIngredient.filter(
+      state.constructorIngredients = state.constructorIngredients.filter(
         (item) => item.id !== id
       );
       if (state.bun?.id === id) {
@@ -41,7 +41,7 @@ const constructorSlice = createSlice({
       }
     },
     clearConstructor: (state) => {
-      state.constructorIngredient = [];
+      state.constructorIngredients = [];
       state.bun = null;
     },
     moveIngredient: (
@@ -49,14 +49,14 @@ const constructorSlice = createSlice({
       action: PayloadAction<{ from: number; to: number }>
     ) => {
       const { from, to } = action.payload;
-      if (from >= 0 && to < state.constructorIngredient.length) {
-        const [movedItem] = state.constructorIngredient.splice(from, 1);
-        state.constructorIngredient.splice(to, 0, movedItem);
+      if (from >= 0 && to < state.constructorIngredients.length) {
+        const [movedItem] = state.constructorIngredients.splice(from, 1);
+        state.constructorIngredients.splice(to, 0, movedItem);
       }
     }
   },
   selectors: {
-    getIngredients: (sliceState) => sliceState.constructorIngredient,
+    getIngredients: (sliceState) => sliceState.constructorIngredients,
     getBun: (sliceState) => sliceState.bun
   }
 });

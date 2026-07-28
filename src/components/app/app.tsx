@@ -17,9 +17,15 @@ import { getUser, authCheck } from '../../services/slices/userSlice';
 import { AppHeader, Modal, OrderInfo, IngredientDetails } from '@components';
 import { getCookie } from '../../utils/cookie';
 
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  useParams
+} from 'react-router-dom';
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from '../../services/store';
+import { useDispatch } from '../../services/store';
 import { ProtectedRoute } from '../ProtectedRoute';
 
 const App = () => {
@@ -95,38 +101,71 @@ const App = () => {
           }
         />
         <Route path='*' element={<NotFound404 />} />
-        <Route path='/ingredients/:id' element={<IngredientDetails />} />
+        <Route
+          path='/ingredients/:id'
+          element={
+            <div className={styles.modalPageTitle}>
+              <div className={`text text_type_main-large`}>
+                Детали ингредиента
+              </div>
+              <IngredientDetails />
+            </div>
+          }
+        />
+        <Route path='/feed/:number' element={<OrderPageWrapper />} />
+        <Route
+          path='/profile/orders/:number'
+          element={
+            <ProtectedRoute>
+              <OrderPageWrapper />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
       {background && (
         <Routes>
-          <Route
-            path='/feed/:number'
-            element={
-              <Modal title='Детали заказа' onClose={() => navigate(-1)}>
-                <OrderInfo />
-              </Modal>
-            }
-          />
+          <Route path='/feed/:number' element={<OrderModalWrapper />} />
           <Route
             path='/profile/orders/:number'
             element={
               <ProtectedRoute>
-                <Modal title='Детали заказа' onClose={() => navigate(-1)}>
-                  <OrderInfo />
-                </Modal>
+                <OrderModalWrapper />
               </ProtectedRoute>
             }
           />
           <Route
             path='/ingredients/:id'
             element={
-              <Modal title='Детали заказа' onClose={() => navigate(-1)}>
+              <Modal title='Детали ингредиента' onClose={() => navigate(-1)}>
                 <IngredientDetails />
               </Modal>
             }
           />
         </Routes>
       )}
+    </div>
+  );
+};
+
+const OrderModalWrapper = () => {
+  const { number } = useParams<{ number: string }>();
+  const navigate = useNavigate();
+
+  return (
+    <Modal title={`#${number || ''}`} onClose={() => navigate(-1)}>
+      <OrderInfo />
+    </Modal>
+  );
+};
+
+const OrderPageWrapper = () => {
+  const { number } = useParams<{ number: string }>();
+  const navigate = useNavigate();
+
+  return (
+    <div className={styles.modalPageTitle}>
+      <h3 className={`text text_type_main-large`}>{`#${number || ''}`}</h3>
+      <OrderInfo />
     </div>
   );
 };
