@@ -1,10 +1,28 @@
 import { ProfileOrdersUI } from '@ui-pages';
 import { TOrder } from '@utils-types';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
+import { Preloader } from '@ui';
+import {
+  selectOrdersHistory,
+  ordersHistory,
+  selectHistoryLoading
+} from '../../services/slices/ordersHistorySlice';
+
+import { useDispatch, useSelector } from '../../services/store';
 
 export const ProfileOrders: FC = () => {
   /** TODO: взять переменную из стора */
-  const orders: TOrder[] = [];
+  const orders: TOrder[] = useSelector(selectOrdersHistory);
+  const isLoading = useSelector(selectHistoryLoading);
+  const dispatch = useDispatch();
+
+  if (isLoading && !orders.length) {
+    return <Preloader />;
+  }
+
+  useEffect(() => {
+    dispatch(ordersHistory());
+  }, [dispatch]);
 
   return <ProfileOrdersUI orders={orders} />;
 };
